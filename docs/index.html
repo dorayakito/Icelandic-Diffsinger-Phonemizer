@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icelandic DiffSinger Phonemizer for OpenUtau</title>
+<meta name="description" content="Íslenskur hljóðritari fyrir OpenUtau. Skrifaðu textann á íslensku og láttu fjöltyngda DiffSinger-raddbanka á borð við LUNAI, BRAPA og UFR syngja hann.">
+<link rel="icon" href="data:,">
+<style>
+body { background: #fff; color: #000; font: 16px/1.5 Arial, Helvetica, sans-serif; max-width: 50rem; margin: 0 auto; padding: 1rem; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #999; padding: 0.25rem 0.5rem; text-align: left; vertical-align: top; }
+code { overflow-wrap: anywhere; }
+pre { overflow-x: auto; }
+.arvore { list-style: none; padding-left: 1.2rem; border-left: 1px solid #999; }
+.botao { display: inline-block; background: #000; color: #fff; font-weight: bold; text-decoration: none; padding: 0.6rem 1.2rem; }
+</style>
+</head>
+<body>
+<h1>Icelandic DiffSinger Phonemizer</h1>
+<p><a href="?lang=is" lang="is">IS</a> · <a href="?lang=pt" lang="pt-BR">PT</a> · <a href="?lang=en" lang="en">EN</a> · <a href="?lang=zh" lang="zh-CN">ZH</a></p>
+<p data-t="intro">Íslenskur hljóðritari fyrir OpenUtau. Skrifaðu textann á íslensku og láttu fjöltyngda DiffSinger-raddbanka á borð við LUNAI, BRAPA og UFR syngja hann.</p>
+<p><a class="botao" href="https://github.com/dorayakito/Icelandic-Diffsinger-Phonemizer/releases/latest/download/OpenUtau.Plugin.Icelandic.dll" data-t="download">Sækja viðbótina (.dll)</a></p>
+<p data-t="os">Sama skráin virkar á Windows, macOS og Linux.</p>
+
+<p><span data-t="tested">Prófað með DiffSinger-raddbankanum</span> <a href="https://lunaiproject.github.io/singers/llane_crow">Llane Crow</a>.</p>
+
+<ul class="arvore">
+  <li><a href="#install" data-t="install">Uppsetning</a></li>
+  <li><a href="#lyrics" data-t="lyrics">Að skrifa textann</a></li>
+  <li><a href="#examples" data-t="examples">Dæmi</a></li>
+  <li><a href="#change" data-t="change">Að breyta hljóðunum</a></li>
+  <li><a href="#credits" data-t="credits">Heimildir og þakkir</a></li>
+  <li><a href="https://github.com/dorayakito/Icelandic-Diffsinger-Phonemizer">GitHub</a></li>
+</ul>
+
+<h2 id="install" data-t="install">Uppsetning</h2>
+<ol>
+  <li data-t="i1">Sæktu viðbótina.</li>
+  <li><span data-t="i2">Settu skrána í Plugins-möppu OpenUtau:</span>
+    <ul>
+      <li>Windows: <code>%AppData%/OpenUtau/Plugins/</code></li>
+      <li>macOS: <code>~/Library/Application Support/OpenUtau/Plugins/</code></li>
+      <li>Linux: <code>~/.config/OpenUtau/Plugins/</code></li>
+    </ul>
+  </li>
+  <li><span data-t="i3">Endurræstu OpenUtau og veldu á DiffSinger-rásinni:</span> <strong>DiffSinger Icelandic Multilingual</strong> (<code>DIFFS IS MULTI</code>)</li>
+</ol>
+<p data-t="bank">Sjálfgefið þarf raddbankinn franskar, enskar, spænskar og þýskar hljóðeindir.</p>
+
+<h2 id="lyrics" data-t="lyrics">Að skrifa textann</h2>
+<p data-t="dict">Í orðasafninu eru 44.745 orð. Orð sem finnast ekki þar eru hljóðrituð eftir íslenskum framburðarreglum.</p>
+<table>
+  <tr><th data-t="note">Í nótunni</th><th data-t="means">Merking</th></tr>
+  <tr><td><code>hjarta</code></td><td data-t="r1">Orð á íslensku</td></tr>
+  <tr><td><code>en/th fr/ou</code></td><td data-t="r2">Hljóðeindir úr raddbankanum, með tungumálaforskeyti</td></tr>
+  <tr><td><code>sampa: T u:</code></td><td data-t="r3">Íslensk X-SAMPA hljóðritun</td></tr>
+  <tr><td><code>SP</code>, <code>R</code>, <code>-</code></td><td data-t="r4">Þögn</td></tr>
+  <tr><td><code>AP</code>, <code>br</code></td><td data-t="r5">Öndun</td></tr>
+</table>
+
+<h2 id="examples" data-t="examples">Dæmi</h2>
+<table>
+  <tr><th data-t="word">Orð</th><th data-t="phones">Hljóðeindir</th></tr>
+  <tr><td lang="is">þú</td><td><code>en/th fr/ou</code></td></tr>
+  <tr><td lang="is">hjarta</td><td><code>de/ch fr/ah de/h es/r es/t fr/ah</code></td></tr>
+  <tr><td lang="is">söngur</td><td><code>fr/s de/eu en/ng es/k fr/uh es/r</code></td></tr>
+  <tr><td lang="is">ísland</td><td><code>fr/ih fr/s es/t fr/l fr/ah fr/n es/t</code></td></tr>
+</table>
+
+<h2 id="change" data-t="change">Að breyta hljóðunum</h2>
+<p data-t="c0">Búðu þessar skrár til í dsdur-möppu raddbankans.</p>
+<p><code>icelandic-mapping.json</code>: <span data-t="c1">breytir því hvaða hljóðeind hvert hljóð notar.</span></p>
+<pre><code>{ "Y": ["fr/uh"], "r": ["es/r"] }</code></pre>
+<p><code>icelandic-words.json</code>: <span data-t="c2">skilgreinir framburð orðs.</span></p>
+<pre><code>{ "þú": ["en/th", "fr/ou"] }</code></pre>
+
+<h2 id="credits" data-t="credits">Heimildir og þakkir</h2>
+<ul>
+  <li><span data-t="k1">Orðasafn:</span> <a href="https://github.com/icelandic-lt/iceprondict">iceprondict</a>, Grammatek ehf. (Anna Björk Nikulásdóttir, Bjarki Ármannsson, Bryndís Bergþórsdóttir, Eiríkur Rögnvaldsson), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+  <li><span data-t="k2">Framburðarreglur:</span> Hljóðritarinn, Max Naylor</li>
+  <li><span data-t="k3">Leyfi kóðans:</span> MIT</li>
+</ul>
+
+<script>
+const T = {
+  en: {
+    tested: 'Tested with the DiffSinger voicebank',
+    intro: 'An Icelandic phonemizer for OpenUtau. Write your lyrics in Icelandic and sing them with multilingual DiffSinger voicebanks such as LUNAI, BRAPA and UFR.',
+    download: 'Download the plugin (.dll)',
+    os: 'The same file works on Windows, macOS and Linux.',
+    install: 'Installing',
+    lyrics: 'Writing the lyrics',
+    examples: 'Examples',
+    change: 'Changing the sounds',
+    credits: 'Credits',
+    i1: 'Download the plugin.',
+    i2: 'Copy the file to the OpenUtau Plugins folder:',
+    i3: 'Restart OpenUtau and, on your DiffSinger track, choose:',
+    bank: 'By default, the voicebank needs French, English, Spanish and German phonemes.',
+    dict: 'The dictionary has 44,745 words. Words that are not in it go through Icelandic pronunciation rules.',
+    note: 'In the note',
+    means: 'What it is',
+    r1: 'A word in Icelandic',
+    r2: 'Voicebank phonemes, with the language prefix',
+    r3: 'Icelandic X-SAMPA',
+    r4: 'Silence',
+    r5: 'Breath',
+    word: 'Word',
+    phones: 'Phonemes',
+    c0: "Create these files in the voicebank's dsdur folder.",
+    c1: 'changes which phoneme each sound uses.',
+    c2: 'sets the pronunciation of a word.',
+    k1: 'Dictionary:',
+    k2: 'Pronunciation rules:',
+    k3: 'Code license:'
+  },
+  pt: {
+    tested: 'Testado com o voicebank DiffSinger',
+    intro: 'Fonemizador de islandês para OpenUtau. Escreva a letra em islandês e cante com voicebanks DiffSinger multilíngues, como LUNAI, BRAPA e UFR.',
+    download: 'Baixar o plugin (.dll)', os: 'O mesmo arquivo serve para Windows, macOS e Linux.',
+    install: 'Instalar', lyrics: 'Escrever a letra', examples: 'Exemplos', change: 'Trocar os sons', credits: 'Créditos',
+    i1: 'Baixe o plugin.', i2: 'Copie o arquivo para a pasta Plugins do OpenUtau:', i3: 'Reinicie o OpenUtau e, na sua faixa DiffSinger, escolha:',
+    bank: 'Por padrão, o voicebank precisa ter fonemas de francês, inglês, espanhol e alemão.',
+    dict: 'O dicionário tem 44.745 palavras. As que não estão nele passam pelas regras de pronúncia do islandês.',
+    note: 'Na nota', means: 'O que é', r1: 'Uma palavra em islandês', r2: 'Fonemas do voicebank, com o prefixo do idioma', r3: 'X-SAMPA do islandês', r4: 'Silêncio', r5: 'Respiração',
+    word: 'Palavra', phones: 'Fonemas',
+    c0: 'Crie estes arquivos na pasta dsdur do voicebank.', c1: 'troca o fonema usado em cada som.', c2: 'define a pronúncia de uma palavra.',
+    k1: 'Dicionário:', k2: 'Regras de pronúncia:', k3: 'Licença do código:'
+  },
+  zh: {
+    tested: '已使用此 DiffSinger 声库测试：',
+    intro: '适用于 OpenUtau 的冰岛语音素器。用冰岛语填写歌词，即可使用 LUNAI、BRAPA、UFR 等多语言 DiffSinger 声库演唱。',
+    download: '下载插件 (.dll)', os: 'Windows、macOS 和 Linux 使用同一个文件。',
+    install: '安装', lyrics: '填写歌词', examples: '示例', change: '更改发音', credits: '致谢',
+    i1: '下载插件。', i2: '将文件复制到 OpenUtau 的 Plugins 文件夹：', i3: '重启 OpenUtau，在 DiffSinger 轨道上选择：',
+    bank: '默认情况下，声库需要包含法语、英语、西班牙语和德语音素。',
+    dict: '词典收录 44,745 个单词。未收录的单词按冰岛语发音规则转换。',
+    note: '音符中填写', means: '含义', r1: '冰岛语单词', r2: '声库音素，带语言前缀', r3: '冰岛语 X-SAMPA', r4: '静音', r5: '换气',
+    word: '单词', phones: '音素',
+    c0: '在声库的 dsdur 文件夹中创建以下文件。', c1: '更改每个音对应的音素。', c2: '指定单词的发音。',
+    k1: '词典：', k2: '发音规则：', k3: '代码许可证：'
+  }
+};
+const lang = new URLSearchParams(location.search).get('lang');
+if (Object.hasOwn(T, lang)) {
+  document.documentElement.lang = { pt: 'pt-BR', zh: 'zh-CN' }[lang] || lang;
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = T[lang][e.dataset.t]);
+}
+</script>
+</body>
+</html>
