@@ -38,13 +38,13 @@ DiffSinger phonemizer for the Icelandic language (Íslenska) designed for multil
 
 ### Samantekt úr kóða (Build)
 
-Til að compila með .NET 8 SDK eða nýrra:
+Til að compila með .NET 10 SDK eða nýrra:
 
 ```bash
 dotnet build OpenUtau.Plugin.Icelandic.csproj -c Release
 ```
 
-DLL-skráin verður staðsett í `bin/Release/net8.0/OpenUtau.Plugin.Icelandic.dll`.
+DLL-skráin verður staðsett í `bin/Release/net10.0/OpenUtau.Plugin.Icelandic.dll`.
 
 ### Sérstillingar og aðlaganir
 
@@ -93,13 +93,13 @@ DLL-skráin verður staðsett í `bin/Release/net8.0/OpenUtau.Plugin.Icelandic.d
 
 ### Building from Source
 
-To compile using .NET 8 SDK or later:
+To compile using .NET 10 SDK or later:
 
 ```bash
 dotnet build OpenUtau.Plugin.Icelandic.csproj -c Release
 ```
 
-The output DLL is located at `bin/Release/net8.0/OpenUtau.Plugin.Icelandic.dll`.
+The output DLL is located at `bin/Release/net10.0/OpenUtau.Plugin.Icelandic.dll`.
 
 ### Customization and Overrides
 

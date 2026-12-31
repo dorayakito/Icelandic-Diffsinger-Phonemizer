@@ -424,6 +424,8 @@ public static class IcelandicRuleG2p {
         new(new Regex(@"tn"), @"htn"),
         new(new Regex(@"(t)tn(?:$|\s)"), @"htn̥"),
         new(new Regex(@"(pp|p)ts"), @"fs"),
+        // klippti > klɪftɪ, en aðblástur helst í upp-taka, happs og kapp-kosta.
+        new(new Regex(@"(?<!ʏ)pp(?=t)"), @"p"),
         new(new Regex(@"(?!^|\s|v)(pp|pp(?=l)|p(?=l)|(hp|p)(?=n))"), @"hp"),
         new(new Regex(@"pl(?:$|\s)"), @"pl̥"),
         new(new Regex(@"fhp"), @"fp"),
@@ -431,7 +433,7 @@ public static class IcelandicRuleG2p {
         new(new Regex(@"t(?=m)"), @"ht"),
         new(new Regex(@"(?!^|\s)(hk|k)(?=l(?!$|\s)|m(?!$|\s)|n(?!$|\s))"), @"hk"),
         new(new Regex(@"tt|tt(?=l)|t(?=l)"), @"ht"),
-        new(new Regex(@"p(?=t|k|s|sk)"), @"f"),
+        new(new Regex(@"(?<!h)p(?=t|k|s|sk)"), @"f"),
         new(new Regex(@"(?:^|\s)p"), @"pʰ"),
         new(new Regex(@"(?:^|\s)t(?!r)"), @"tʰ"),
         new(new Regex(@"c"), @"s"),
@@ -510,7 +512,9 @@ public static class IcelandicRuleG2p {
         new(new Regex(@"ɔg(?=a|ɔ|ʏ)"), @"ɔɣ"),
         new(new Regex(@"ʏg(?=a|ɔ|ʏ)"), @"ʏɣ"),
         new(new Regex(@"œg(?=a|ɔ|ʏ)"), @"œɣ"),
-        new(new Regex(@"œig(?=a|ɔ|ʏ)"), @"œiɣ"),
+        // Lokhljóð helst í tökuorðum (gíga-, sígaretta) og samsetningum (milli-ganga, spari-galli).
+        new(new Regex(@"(?<!(?:^|\s)g)ig(?=a(?!u|rɛ)|ɔ|ʏ)"), @"iɣ"),
+        new(new Regex(@"ɪg(?=a(?!u|ll|rð)|ɔ|ʏ)"), @"ɪɣ"),
         new(new Regex(@"ug(?=a|ʏ)"), @"uː"),
         new(new Regex(@"g(?=ɪ|i|ɛ|ai|ei)"), @"c"),
         new(new Regex(@"(?=i|u)c(?=ɪ)"), @"j"),
@@ -603,6 +607,7 @@ public static class IcelandicRuleG2p {
         word = Regex.Replace(word, @"ɔ(?=ng|nk)", "ou");
         word = Regex.Replace(word, @"ʏ(?=ng|nk)", "u");
         word = Regex.Replace(word, @"œ(?=ng|nk)", "œi");
+        word = Regex.Replace(word, @"ɔj(?=$|\s)", "oi");
         word = word.Replace("ɔj", "oij");
         return word;
     }
