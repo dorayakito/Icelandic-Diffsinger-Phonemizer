@@ -23,12 +23,12 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: 10.0.x
 
       - name: Download OpenUtau dependencies
         run: |
           mkdir -p libs
-          curl -sL https://github.com/stakira/OpenUtau/releases/download/0.1.565/OpenUtau-win-x64.zip -o openutau.zip
+          curl -fsSL https://github.com/stakira/OpenUtau/releases/download/0.1.576/OpenUtau-win-x64.zip -o openutau.zip
           unzip -q openutau.zip -d openutau_extracted
           cp openutau_extracted/OpenUtau.Core.dll libs/
           cp openutau_extracted/YamlDotNet.dll libs/
